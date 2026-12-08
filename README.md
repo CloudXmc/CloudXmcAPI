@@ -1,4 +1,23 @@
-# CloudXmcAPI 1.5.3
+<p align="center">
+  <img src=".github/assets/cloudxmc.png" width="112" alt="CloudXmc">
+</p>
+
+<h1 align="center">CloudXmcAPI</h1>
+
+<p align="center"><strong>CloudXmc 客户端皮肤加载、身份与配套服务端守卫的定制项目。</strong></p>
+
+<p align="center">
+  <img src=".github/assets/cloudxmc-project.svg" alt="客户端模组">
+  <img src=".github/assets/cloudxmc-status.svg" alt="源码迁移">
+</p>
+
+<p align="center">
+  <a href="https://github.com/CloudXmc">组织首页</a> ·
+  <a href="docs/organization/MIGRATION.md">来源与整理记录</a> ·
+  <a href="docs/organization/CONTRIBUTING.zh-CN.md">参与贡献</a>
+</p>
+
+---
 
 小云朵养老生存服。由 xWtree 为 CloudXmc 维护的独立修改版。
 
