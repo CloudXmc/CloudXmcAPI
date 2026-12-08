@@ -1,0 +1,36 @@
+# 插件展示名称。
+name: CloudXmcAPIGuard
+# 插件版本；每次发布迭代递增。
+version: 1.0.13
+# 插件入口类。
+main: cn.cloudxmc.apiguard.CloudXmcAPIGuardPlugin
+# Bukkit API 兼容版本。
+api-version: '1.21'
+# 声明支持 Folia 区域调度。
+folia-supported: true
+# 插件用途。要求客户端安装 CloudXmcAPI。
+description: 小云朵养老生存服客户端校验
+# 插件开发者。
+authors: [xWtree]
+# 管理员客户端检测查询指令。
+commands:
+  # 主指令；查询子命令为 check，可指定在线玩家名。
+  cloudxmcapi:
+    # 指令说明。
+    description: 客户端检测及设备关联封禁管理
+    # 参数格式；控制台必须指定玩家名。
+    usage: /cloudxmcapi <check|deviceban|deviceunban|deviceforget> [玩家]
+# 权限声明；默认仅管理员可查询。
+permissions:
+  # 客户端检测查询权限。
+  cloudxmcapi.detect:
+    # 权限用途。
+    description: 允许查询客户端检测结果
+    # 默认授权范围。取值：op / true / false / not op。
+    default: op
+  # 设备封禁、手动解封与账号关联资料删除权限。
+  cloudxmcapi.deviceban:
+    # 权限用途。
+    description: 允许管理设备关联封禁与资料
+    # 默认仅管理员授权。取值 op / true / false / not op。
+    default: op

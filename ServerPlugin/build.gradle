@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'cn.cloudxmc'
+version = '1.0.13'
+
+sourceSets.main.java.srcDir('../shared/src/main/java')
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'dev.folia:folia-api:1.21.11-R0.1-SNAPSHOT'
+}
+
+tasks.jar {
+    archiveBaseName = 'CloudXmcAPIGuard'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

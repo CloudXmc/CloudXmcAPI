@@ -1,0 +1,10 @@
+[
+    {
+        "modid": "cloudxmcapi",
+        "name": "CloudXmcAPI",
+        "description": "${modDescription}",
+        "version": "${modVersion}",
+        "url": "https://github.com/xfl03/MCCustomSkinLoader",
+        "authorList": ["xWtree", "xfl03", "JLChnToZ", "ZekerZhayard"]
+    }
+]

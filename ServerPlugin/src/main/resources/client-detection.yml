@@ -1,0 +1,31 @@
+# 是否接收和展示 CloudXmcAPI 的客户端模组检测结果。取值：true / false。
+# 自报固定规则位：同一已加载容器内两个核心类字节码名 + 已声明客户端 Mixin 包交叉确认。
+# 只有 ID、单类、结构损坏/缺失时仅待核实，不自动拦截该项；结果不是违规行为证明。
+enabled: true
+# 是否将命中的已知模组名称记录到控制台。取值：true / false。
+# 不记录完整模组列表、设备信息、文件路径。
+log-matches: true
+# 是否拦截下方名单中的已识别模组。取值：true / false；false 时仅记录和展示。
+block-enabled: true
+# 拦截开启时，是否拒绝缺失、异常或未知协议的检测回报。取值：true / false。
+# 无论本项如何设置，“伪造格式正确的无命中回报”仍无法靠客户端自报机制识别。
+require-report: true
+# 禁止进服的已支持规则键；沿用官方模组 ID 作为配置键，移除某项即允许该项。
+# 即使修改了模组 ID，只要同容器仍保留完整已知结构，也可交叉确认；不按文件名/关键词匹配。
+# 这些条目按服务器准入规则拦截，并非一概判定为作弊行为。
+blocked-mod-ids:
+  # Meteor Client。
+  - meteor-client
+  # LiquidBounce。
+  - liquidbounce
+  # Wurst Client。
+  - wurst
+  # BleachHack。
+  - bleachhack
+  # Trouser Streak；其具体模块是否启用不在检测范围内。
+  - streak-addon
+  # Glazed。
+  - glazed
+  # Baritone；此处是服务器禁用规则，不代表它本身必然用于作弊。
+  - baritone
+
