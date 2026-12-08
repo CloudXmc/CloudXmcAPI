@@ -1,0 +1,8 @@
+
+manifestLibraries {
+    add "${rootProject.ext.prismMetadataBase}/net.fabricmc.fabric-loader/${fabric_v1_version}.json"
+}
+
+dependencies {
+    compileOnly project(':Common')
+}

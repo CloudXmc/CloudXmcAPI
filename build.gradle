@@ -1,0 +1,105 @@
+import groovy.json.JsonSlurper
+import org.apache.tools.ant.filters.ReplaceTokens
+import org.gradle.api.attributes.java.TargetJvmVersion
+
+def info = new JsonSlurper().parse(file("build.info.json"))
+
+def releaseGroup = info['mod_group']
+def releaseName = info['mod_name']
+def releaseVersion = info['mod_version']
+def releaseEdition = info['edition']
+def configVersion = '15.1'
+def configBuildNumber = '41'
+
+group = releaseGroup
+version = releaseVersion
+
+ext {
+    prismMetadataBase = providers.gradleProperty('prismMetadataBase').getOrElse('https://meta.prismlauncher.org/v1')
+    modName = releaseName
+    modVersion = releaseVersion
+    modDescription = info['mod_description']
+    skinConfigVersion = configVersion
+    skinConfigBuildNumber = configBuildNumber
+    releaseArchiveBaseName = "${releaseName}_${releaseEdition}".toString()
+}
+
+def macroValues = {
+    [
+            modVersion     : rootProject.ext.modVersion.toString(),
+            modDescription : rootProject.ext.modDescription.toString()
+    ]
+}
+
+def javaMacroTokens = {
+    def values = macroValues()
+    [
+            MOD_VERSION         : values.modVersion,
+            CONFIG_VERSION      : rootProject.ext.skinConfigVersion.toString(),
+            CONFIG_BUILD_NUMBER : rootProject.ext.skinConfigBuildNumber.toString()
+    ]
+}
+
+def resourceMacroTokens = {
+    macroValues()
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'cloudxmcapi.manifest-libraries'
+
+    manifestLibraries {
+        // Share Bootstrap's dependency set with all packaged child modules.
+        add "${rootProject.ext.prismMetadataBase}/net.minecraft/${minecraft_version}.json"
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    def generatedJavaDir = layout.buildDirectory.dir('generated/sources/java-macros/main/java').get().asFile
+
+    def generateJavaMacros = tasks.register('generateJavaMacros', Sync) {
+        inputs.properties(javaMacroTokens())
+
+        from('src/main/java') {
+            include '**/*.java'
+            filteringCharset = 'UTF-8'
+            filter(ReplaceTokens, tokens: javaMacroTokens())
+        }
+        if (project.path == ':Bootstrap:FabricV1') {
+            from(rootProject.file('shared/src/main/java'))
+        }
+
+        into(generatedJavaDir)
+    }
+
+    configurations.configureEach { configuration ->
+        if (configuration.canBeResolved) {
+            configuration.attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+        }
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    compileJava {
+        dependsOn(generateJavaMacros)
+        source = generatedJavaDir
+    }
+
+    processResources {
+        inputs.properties(resourceMacroTokens())
+        filteringCharset = 'UTF-8'
+
+        filesMatching(['**/*.json', '**/*.toml', '**/mcmod.info', '**/pack.mcmeta']) {
+            filter(ReplaceTokens, beginToken: '${', endToken: '}', tokens: resourceMacroTokens())
+        }
+    }
+}

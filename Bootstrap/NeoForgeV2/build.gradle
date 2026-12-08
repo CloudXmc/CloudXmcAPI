@@ -1,0 +1,4 @@
+
+manifestLibraries {
+    add "${rootProject.ext.prismMetadataBase}/net.neoforged/${neoforge_v2_version}.json"
+}

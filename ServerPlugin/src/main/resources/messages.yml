@@ -1,0 +1,4 @@
+# 未安装指定模组或握手超时时显示给玩家的断开界面文案。
+# 支持 MiniMessage 渐变与 RGB 颜色，例如 <gradient:#5eead4:#60a5fa>文本</gradient>。
+# 仍兼容旧式 § 颜色代码；换行使用 \n。
+missing-mod: "<red><bold>✖ 未检测到皮肤修复模组</bold></red>\n<gray>服务器需要 CloudXmcAPI 1.5.14 才能进入。</gray>\n\n<yellow>01</yellow>  <white>安装群文件中的</white> <gradient:#fbbf24:#fb923c><bold>CloudXmcAPI</bold></gradient>\n<yellow>02</yellow>  <white>确认版本为 1.5.14</white>\n<yellow>03</yellow>  <white>完全退出游戏并重新启动</white>"

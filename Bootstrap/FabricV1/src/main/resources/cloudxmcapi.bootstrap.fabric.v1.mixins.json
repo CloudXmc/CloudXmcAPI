@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "priority": 2000,
+  "mixinPriority": 2000,
+  "package": "cloudxmcapi.bootstrap.fabric.v1.mixin",
+  "plugin": "cloudxmcapi.bootstrap.fabric.v1.MixinConfigPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": ["DummyMixin"],
+  "client": ["ClientBrandMixin", "ClientConsentSystemChatMixin", "ClientConsentTickMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

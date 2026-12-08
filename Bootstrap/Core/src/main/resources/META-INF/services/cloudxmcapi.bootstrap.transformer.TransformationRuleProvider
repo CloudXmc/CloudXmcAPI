@@ -1,0 +1,4 @@
+cloudxmcapi.bootstrap.transformer.patch.InterfacePatch
+cloudxmcapi.bootstrap.transformer.patch.RenderPatch
+cloudxmcapi.bootstrap.transformer.patch.SkinManagerPatch
+cloudxmcapi.bootstrap.transformer.patch.SkinTexturePatch

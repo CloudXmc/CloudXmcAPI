@@ -1,0 +1,4 @@
+
+manifestLibraries {
+    add "${rootProject.ext.prismMetadataBase}/net.minecraftforge/${forge_v2_version}.json"
+}

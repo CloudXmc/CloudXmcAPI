@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cloudxmcapi-bootstrap",
+  "version": "${modVersion}",
+
+  "name": "CloudXmcAPI",
+  "icon": "icon.png",
+  "description": "${modDescription}",
+  "authors": ["xWtree", "xfl03", "JLChnToZ", "ZekerZhayard"],
+  "contact": {
+    "homepage": "https://github.com/CloudXmc",
+    "issues": "https://github.com/xfl03/MCCustomSkinLoader/issues",
+    "sources": "https://github.com/xfl03/MCCustomSkinLoader"
+  },
+  "license": "GPL-3.0-only",
+
+  "environment": "client",
+  "mixins": [
+    "cloudxmcapi.bootstrap.fabric.v1.mixins.json"
+  ]
+}

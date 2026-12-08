@@ -1,0 +1,63 @@
+# 以下展示提示均支持 MiniMessage；<player>、<client> 由纯文本参数安全替换。
+# 命令用法提示；内容为任意 MiniMessage 文本。
+usage: "<gray>用法：</gray><aqua>/cloudxmcapi check [玩家]</aqua>"
+# 缺少权限时的提示；权限节点为 cloudxmcapi.detect。
+no-permission: "<red>你没有执行此 CloudXmcAPI 指令的权限。</red>"
+# 控制台未填写目标玩家时的提示。
+console-needs-player: "<yellow>控制台请使用 /cloudxmcapi check 玩家名。</yellow>"
+# 检测功能关闭时的提示。
+disabled: "<gray>客户端检测展示已关闭。</gray>"
+# 尚未完成握手、未安装新版本或没有快照时的提示。
+no-report: "<yellow>尚未收到 <player> 的检测回报，请在其入服校验完成后重试。</yellow>"
+# 检测列表标题；<player> 为玩家名。
+header: "<dark_gray>[</dark_gray><gradient:#5eead4:#60a5fa>客户端检测</gradient><dark_gray>]</dark_gray> <white><player></white>"
+# 已知模组核心类与 Mixin 结构同容器交叉确认，不表示某个功能已启用。
+entry-detected: "<red><client> (Y · 已交叉确认已知结构)</red>"
+# 已支持结构规则未命中；不表示玩家没有作弊。
+entry-not-detected: "<green><client> (N · 未发现已知结构)</green>"
+# 缺少可靠独立识别特征或属于具体功能模块。
+entry-unsupported: "<gray><client> (? · 未支持识别)</gray>"
+# 结构不完整待核实；回报缺失、格式异常或协议不匹配时同样显示未知。
+entry-unknown: "<yellow><client> (? · 待核实，不据此自动拦截)</yellow>"
+# 检测结果的适用范围说明。
+notice: "<gray>结果由客户端自报；Y 为同容器已知核心类与 Mixin 结构交叉确认，N 不代表无作弊，? 代表待核实或未支持。</gray>"
+# 控制台命中日志。此项为纯文本，不解析 MiniMessage；可用 <player> 与 <matches> 占位符。
+log-match: "[客户端检测] <player> 自报已加载：<matches>，按服务器准入名单处理。"
+# 命中服务器关注模组时发给拥有 cloudxmcapi.detect 权限的管理员；<player>、<matches> 为纯文本参数。
+blocked-notice: "<red>[客户端检测] <player>：发现关注模组（Y）</red> <gray><matches></gray>"
+# 玩家明确点击拒绝或按 ESC 时显示。
+consent-required: "<red>已拒绝入服免责声明和设备采样许可，已退出服务器。</red>"
+# 阅读/加载/采样超过配置时限；不把没有回执说成明确拒绝。
+consent-timeout: "<yellow>等待采集许可回执超时，请重新连接并完成游戏内免责声明确认。</yellow>"
+# 客户端界面或回执流程失败，与玩家主动拒绝区分。
+consent-failed: "<red>游戏内采集许可界面处理失败，请检查客户端日志或联系管理员。</red>"
+# 检测回报缺失、异常或协议不匹配时的断开提示。
+report-required: "<gradient:#5eead4:#60a5fa><bold>CloudXmcAPI</bold></gradient>\n<red>客户端检测回报缺失或异常</red>\n\n<gray>请安装正式版 CloudXmcAPI 1.5.14 并完全重启游戏。</gray>"
+
+# 缺少有效且已同意采样的设备摘要；不要求绕过系统权限。
+device-required: "<red>未收到有效设备摘要。</red>\n<gray>请确认已同意客户端采集告知，且系统提供可访问的采样项；有疑问请联系管理员。</gray>"
+# 关联或封禁容量不足、服务已关闭时的准入提示。
+device-store-full: "<red>设备准入记录容量不足，请联系管理员检查。</red>"
+# 设备被手动封禁或由原版账号封禁联动；临时封禁按原始到期时间失效。
+device-banned: "<red>当前设备关联了有效封禁，暂时无法进入服务器。</red>\n<gray>临时封禁到期自动失效；共享设备误关联请联系管理员申诉。</gray>"
+# 仅显式启用 auto-ban-on-blocked-mod 后生效；默认关闭。
+device-auto-banned: "<red>检测到服务器禁用模组，已按本服配置关联封禁设备。请联系管理员。</red>"
+# 目标从未登记指纹，无法从 UUID 或旧封禁记录反推出硬件。
+device-no-record: "<yellow><player> 尚无可用设备记录；旧封禁继续限制账号，但无法追溯其硬件。</yellow>"
+# 手动封禁成功；<player> 为目标账号名。
+device-ban-done: "<green>已手动封禁 <player> 登记的设备，并检查在线关联账号。</green>"
+# 解封只移除手动来源，仍有效的原版名单来源不会被移除。
+device-unban-done: "<green>已解除 <player> 的手动设备封禁。</green><gray> 若仍在 banned-players.json 中，请先解除账号封禁或等待临时封禁到期。</gray>"
+# 删除账号资料不等于解封；封禁来源关联保留到到期或明确解封。
+device-forget-done: "<green>已删除 <player> 的账号设备资料。</green><gray> 已有封禁仍保留至解封或到期。</gray>"
+# 设备管理用法。
+device-usage: "<gray>用法：</gray><aqua>/cloudxmcapi deviceban 玩家 [原因]</aqua><newline><aqua>/cloudxmcapi deviceunban 玩家</aqua><newline><aqua>/cloudxmcapi deviceforget 玩家</aqua>"
+# 首次成功登记且通过准入后，向玩家发送的用途提醒。
+first-join-notice: "<gray> 已依照入服时的明确同意登记本服设备摘要，用于管理员检测提示和账号封禁联动；不接收原始硬件值。共享设备申诉、保留与删除请联系管理员。</gray>"
+# 原版封禁文件首次尚未成功加载时，不能按空名单放行。
+ban-sync-pending: "<yellow>封禁名单尚未完成加载，请稍后重试或联系管理员检查 banned-players.json。</yellow>"
+# 存储加载失败时，保持拦截状态，避免插件停用导致误放行。
+device-init-failed: "<red>设备准入服务初始化失败，暂时无法进服，请联系管理员。</red>"
+
+
+
